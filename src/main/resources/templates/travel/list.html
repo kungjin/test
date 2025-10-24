@@ -1,0 +1,104 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>여행 목록</title>
+  <link rel="stylesheet" href="/css/toss.css">
+</head>
+<body>
+
+<!-- 상단바 -->
+<div class="t-topbar">
+  <div class="t-topbar__inner">
+    <div class="t-logo"><span class="t-logo__dot"></span> Travel Admin</div>
+    <a href="/travel/new" class="t-btn t-btn--primary t-btn--sm">+ 새 여행</a>
+  </div>
+</div>
+
+<div class="t-container t-stack">
+  <div>
+    <h1 class="t-h1">여행 목록</h1>
+    <p class="t-sub">항공/여정 데이터를 확인하고 관리합니다.</p>
+  </div>
+
+  <!-- (선택) 간단 검색 -->
+  <form action="/travel/search" method="get" class="t-card t-row" style="justify-content:space-between">
+    <div class="t-row" style="flex-wrap:wrap;gap:10px">
+      <div class="t-field" style="width:120px">
+        <label class="t-label" for="qdep">출발(IATA)</label>
+        <input id="qdep" class="t-input" type="text" name="departure" th:value="${qDeparture}">
+      </div>
+      <div class="t-field" style="width:120px">
+        <label class="t-label" for="qarr">도착(IATA)</label>
+        <input id="qarr" class="t-input" type="text" name="arrival" th:value="${qArrival}">
+      </div>
+      <div class="t-field" style="width:160px">
+        <label class="t-label" for="qseat">좌석</label>
+        <select id="qseat" class="t-select" name="seatClass">
+          <option value="" th:selected="${qSeatClass == null or qSeatClass == ''}">전체</option>
+          <option value="ECONOMY" th:selected="${qSeatClass=='ECONOMY'}">ECONOMY</option>
+          <option value="BUSINESS" th:selected="${qSeatClass=='BUSINESS'}">BUSINESS</option>
+          <option value="FIRST" th:selected="${qSeatClass=='FIRST'}">FIRST</option>
+        </select>
+      </div>
+      <div class="t-field" style="width:160px">
+        <label class="t-label" for="qstart">출발일(시작)</label>
+        <input id="qstart" class="t-input" type="date" name="startDate" th:value="${qStartDate}">
+      </div>
+      <div class="t-field" style="width:160px">
+        <label class="t-label" for="qend">출발일(끝)</label>
+        <input id="qend" class="t-input" type="date" name="endDate" th:value="${qEndDate}">
+      </div>
+    </div>
+    <div class="t-row">
+      <a href="/travel" class="t-btn t-btn--ghost t-btn--sm">초기화</a>
+      <button class="t-btn t-btn--primary t-btn--sm" type="submit">검색</button>
+    </div>
+  </form>
+
+  <!-- 목록 테이블 -->
+  <div class="t-card">
+    <table class="t-table t-table--compact">
+      <colgroup>
+        <col style="width:72px">
+        <col style="width:220px">
+        <col style="width:140px">
+        <col style="width:90px">
+        <col style="width:120px">
+        <col>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="t-td--center">ID</th>
+          <th>경로</th>
+          <th class="t-td--center">출발일</th>
+          <th class="t-td--right">인원</th>
+          <th class="t-td--center">좌석</th>
+          <th class="t-td--center">관리</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="t : ${travels}">
+          <td class="t-td--center t-num" th:text="${t.id}">1</td>
+          <td class="t-nowrap">
+            <span th:text="${t.departure}">ICN</span>&nbsp;→&nbsp;<span th:text="${t.arrival}">NRT</span>
+          </td>
+          <td class="t-td--center t-mono t-num" th:text="${t.departureDate}">2025-11-20</td>
+          <td class="t-td--right t-num" th:text="${t.travelerCount}">1</td>
+          <td class="t-td--center">
+            <span class="t-badge t-badge--blue" th:text="${t.seatClass}">ECONOMY</span>
+          </td>
+          <td class="t-td--center t-row" style="justify-content:center">
+            <a th:href="${'/travel/' + t.id}" class="t-link">상세</a>
+            <a th:href="${'/travel/' + t.id + '/edit'}" class="t-link">수정</a>
+          </td>
+        </tr>
+        <tr th:if="${travels == null or #lists.isEmpty(travels)}">
+          <td colspan="6" style="text-align:center;color:#777;">데이터가 없습니다.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

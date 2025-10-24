@@ -1,0 +1,170 @@
+/* ===== Toss-ish Mini Design Kit =====
+   핵심: 여백 넉넉, 선 없는 카드, 선명한 블루, 부드러운 모서리, 또렷한 타이포  */
+
+:root{
+  --blue-500:#3182F6;
+  --blue-600:#2563EA;
+  --blue-700:#1B4FD6;
+
+  --gray-0:#ffffff;
+  --gray-50:#f8fafc;
+  --gray-100:#f2f4f6;
+  --gray-200:#e5e8eb;
+  --gray-300:#d1d6db;
+  --gray-400:#aab0b8;
+  --gray-500:#8b95a1;
+  --gray-600:#6b7684;
+  --gray-700:#4e5968;
+  --gray-800:#333d4b;
+  --gray-900:#191f28;
+
+  --bg:var(--gray-50);
+  --surface:var(--gray-0);
+  --text:var(--gray-900);
+  --muted:var(--gray-600);
+  --border:var(--gray-200);
+  --focus:rgba(49,130,246,.45);
+
+  --radius:14px;
+  --radius-sm:10px;
+  --shadow:0 10px 30px rgba(0,0,0,0.06);
+  --shadow-sm:0 6px 18px rgba(0,0,0,0.05);
+
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
+          "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",
+          "맑은 고딕","Pretendard",sans-serif;
+
+  --container:1080px;
+}
+
+/* 다크 모드 자동 대응 */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f141b;
+    --surface:#121821;
+    --text:#e8eef7;
+    --muted:#9aa6b2;
+    --border:#1e2630;
+    --shadow:0 10px 30px rgba(0,0,0,0.3);
+    --shadow-sm:0 6px 18px rgba(0,0,0,0.25);
+  }
+}
+
+/* 리셋 + 베이스 */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+hr{border:none;border-top:1px solid var(--border);margin:24px 0}
+
+/* 레이아웃 */
+.t-container{max-width:var(--container);margin:0 auto;padding:24px}
+.t-stack{display:flex;flex-direction:column;gap:16px}
+.t-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* 타이포 */
+.t-h1{font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-0.02em}
+.t-h2{font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-0.01em}
+.t-sub{font-size:14px;color:var(--muted)}
+.t-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+
+/* 카드/패널 */
+.t-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;
+}
+.t-card--flat{box-shadow:none}
+.t-section{padding:16px 20px;border-radius:var(--radius-sm);background:var(--gray-0);border:1px solid var(--border)}
+
+/* 버튼 */
+.t-btn{
+  appearance:none;border:none;cursor:pointer;
+  border-radius:12px;padding:10px 14px;font-weight:700;
+  transition:transform .04s ease, box-shadow .12s ease, background .12s ease, color .12s ease;
+}
+.t-btn:focus{outline:2px solid var(--focus);outline-offset:2px}
+.t-btn:active{transform:translateY(1px)}
+
+.t-btn--primary{background:var(--blue-500);color:#fff;box-shadow:0 6px 16px rgba(49,130,246,.25)}
+.t-btn--primary:hover{background:var(--blue-600)}
+.t-btn--ghost{background:transparent;border:1px solid var(--border)}
+.t-btn--ghost:hover{background:var(--gray-100)}
+.t-btn--danger{background:#e03131;color:#fff}
+.t-btn--sm{padding:8px 12px;border-radius:10px;font-size:14px}
+.t-btn--lg{padding:12px 18px;border-radius:14px;font-size:16px}
+
+/* 입력 폼 */
+.t-field{display:flex;flex-direction:column;gap:6px}
+.t-label{font-size:13px;color:var(--muted)}
+.t-input,.t-select,.t-textarea{
+  width:100%;background:var(--surface);color:var(--text);
+  border:1px solid var(--border);border-radius:12px;
+  padding:10px 12px;transition:border .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.t-input::placeholder,.t-textarea::placeholder{color:var(--gray-500)}
+.t-input:focus,.t-select:focus,.t-textarea:focus{
+  outline:none;border-color:var(--blue-500);
+  box-shadow:0 0 0 3px var(--focus);
+}
+.t-help{font-size:12px;color:var(--muted)}
+.t-invalid{border-color:#e03131 !important; box-shadow:0 0 0 3px rgba(224,49,49,.2) !important}
+
+/* 테이블 */
+.t-table{
+  width:100%;border-collapse:separate;border-spacing:0;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden
+}
+.t-table th,.t-table td{padding:12px 14px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.t-table thead th{background:var(--gray-100);font-weight:700}
+.t-table tbody tr:hover{background:var(--gray-100)}
+.t-table tbody tr:last-child td{border-bottom:none}
+
+/* === table alignment helpers === */
+.t-table--compact th,.t-table--compact td{padding:10px 12px}
+.t-td--center{text-align:center;vertical-align:middle}
+.t-td--right{text-align:right;vertical-align:middle}
+.t-nowrap{white-space:nowrap}
+.t-num{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.t-table .t-badge{line-height:1}
+.t-table a.t-link{white-space:nowrap}
+/* 필요 시 행 높이 고정
+.t-table tbody tr{height:48px}
+*/
+
+/* 배지/필터칩 */
+.t-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 10px;border-radius:999px;font-weight:600;font-size:12px;
+  background:var(--gray-100);border:1px solid var(--border)
+}
+.t-badge--blue{background:rgba(49,130,246,.08);color:var(--blue-700);border-color:rgba(49,130,246,.25)}
+
+/* 유틸 여백 */
+.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}
+.mb-8{margin-bottom:8px}.mb-12{margin-bottom:12px}.mb-16{margin-bottom:16px}.mb-24{margin-bottom:24px}
+.p-12{padding:12px}.p-16{padding:16px}.p-20{padding:20px}.p-24{padding:24px}
+
+/* 네비 / 헤더 */
+.t-topbar{
+  position:sticky;top:0;z-index:50;background:var(--bg);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--border)
+}
+.t-topbar__inner{
+  max-width:var(--container);margin:0 auto;padding:16px 24px;
+  display:flex;align-items:center;gap:12px;justify-content:space-between
+}
+.t-logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.t-logo__dot{width:10px;height:10px;background:var(--blue-500);border-radius:999px;display:inline-block}
+
+/* 링크형 버튼 */
+.t-link{color:var(--blue-600);font-weight:700}
+.t-link:hover{text-decoration:underline}
+
+/* 미세 애니메이션 */
+.t-press{transition:transform .04s ease}
+.t-press:active{transform:translateY(1px)}

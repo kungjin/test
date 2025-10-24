@@ -1,0 +1,93 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${mode=='edit' ? '여행 수정' : '여행 등록'}">여행 등록</title>
+  <link rel="stylesheet" href="/css/toss.css">
+</head>
+<body>
+
+<div class="t-topbar">
+  <div class="t-topbar__inner">
+    <div class="t-logo"><span class="t-logo__dot"></span> Travel Admin</div>
+    <a href="/travel" class="t-btn t-btn--ghost t-btn--sm">목록으로</a>
+  </div>
+</div>
+
+<div class="t-container t-stack">
+  <h1 class="t-h1" th:text="${mode=='edit' ? '여행 수정' : '여행 등록'}">여행 등록</h1>
+
+  <div class="t-card">
+    <form th:action="${mode=='edit' ? '/travel/' + travel.id : '/travel'}"
+          method="post" th:object="${travel}" class="t-stack">
+
+      <div class="t-row">
+        <div class="t-field" style="flex:1">
+          <label class="t-label" for="departure">출발(IATA)</label>
+          <input id="departure" class="t-input" th:field="*{departure}" placeholder="ICN" maxlength="3" required>
+        </div>
+        <div class="t-field" style="flex:1">
+          <label class="t-label" for="arrival">도착(IATA)</label>
+          <input id="arrival" class="t-input" th:field="*{arrival}" placeholder="NRT" maxlength="3" required>
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="t-field" style="flex:1">
+          <label class="t-label" for="outboundFlight">가는 편명</label>
+          <input id="outboundFlight" class="t-input" th:field="*{outboundFlight}" placeholder="KE701">
+        </div>
+        <div class="t-field" style="flex:1">
+          <label class="t-label" for="returnFlight">오는 편명</label>
+          <input id="returnFlight" class="t-input" th:field="*{returnFlight}" placeholder="KE702">
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="t-field" style="flex:1">
+          <label class="t-label" for="departureDate">출발일</label>
+          <input id="departureDate" class="t-input" type="date" name="departureDate"
+                 th:value="${travel.departureDate}" required>
+        </div>
+        <div class="t-field" style="flex:1">
+          <label class="t-label" for="returnDate">복귀일</label>
+          <input id="returnDate" class="t-input" type="date" name="returnDate"
+                 th:value="${travel.returnDate}">
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="t-field" style="flex:1">
+          <label class="t-label" for="travelerCount">인원</label>
+          <input id="travelerCount" class="t-input" type="number" th:field="*{travelerCount}" min="1" step="1" required>
+        </div>
+        <div class="t-field" style="flex:1">
+          <label class="t-label" for="seatClass">좌석</label>
+          <select id="seatClass" class="t-select" th:field="*{seatClass}">
+            <option value="ECONOMY">ECONOMY</option>
+            <option value="BUSINESS">BUSINESS</option>
+            <option value="FIRST">FIRST</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="t-field">
+        <label class="t-label" for="notes">메모</label>
+        <textarea id="notes" class="t-textarea" th:field="*{notes}" placeholder="비고/요청사항"></textarea>
+      </div>
+
+      <div class="t-row" style="justify-content:flex-end">
+        <a href="/travel" class="t-btn t-btn--ghost t-btn--sm">취소</a>
+        <button type="submit" class="t-btn t-btn--primary t-btn--sm"
+                th:text="${mode=='edit' ? '수정 저장' : '등록'}">등록</button>
+      </div>
+    </form>
+
+    <!-- 수정 모드일 때만 삭제 버튼 노출 -->
+    <form th:if="${mode=='edit'}" th:action="${'/travel/' + travel.id + '/delete'}" method="post" class="t-row" style="justify-content:flex-end;margin-top:8px">
+      <button type="submit" class="t-btn t-btn--danger t-btn--sm">삭제</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

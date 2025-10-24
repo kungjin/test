@@ -1,0 +1,85 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>여행 상세</title>
+  <link rel="stylesheet" href="/css/toss.css">
+</head>
+<body>
+
+<div class="t-topbar">
+  <div class="t-topbar__inner">
+    <div class="t-logo"><span class="t-logo__dot"></span> Travel Admin</div>
+    <div class="t-row">
+      <a href="/travel" class="t-btn t-btn--ghost t-btn--sm">목록</a>
+      <a th:href="${'/travel/' + travel.id + '/edit'}" class="t-btn t-btn--primary t-btn--sm">수정</a>
+    </div>
+  </div>
+</div>
+
+<div class="t-container t-stack">
+  <h1 class="t-h1">여행 상세</h1>
+
+  <div class="t-card t-stack">
+    <div class="t-section">
+      <div class="t-row" style="gap:24px;align-items:flex-start;flex-wrap:wrap">
+        <div style="min-width:240px">
+          <div class="t-sub">ID</div>
+          <div class="t-mono t-num" th:text="${travel.id}">1</div>
+        </div>
+        <div style="min-width:240px">
+          <div class="t-sub">경로</div>
+          <div><span th:text="${travel.departure}">ICN</span> → <span th:text="${travel.arrival}">NRT</span></div>
+        </div>
+        <div style="min-width:240px">
+          <div class="t-sub">여행일정</div>
+          <div class="t-mono t-num">
+            <span th:if="${travel.returnDate != null}">
+              <span th:text="${travel.departureDate}"></span>
+              &nbsp;~&nbsp;
+              <span th:text="${travel.returnDate}"></span>
+            </span>
+            <span th:unless="${travel.returnDate != null}">
+              <span th:text="${travel.departureDate}"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-section">
+      <div class="t-row" style="gap:24px;align-items:flex-start;flex-wrap:wrap">
+        <div style="min-width:240px">
+          <div class="t-sub">인원</div>
+          <div class="t-num" th:text="${travel.travelerCount}">1</div>
+        </div>
+        <div style="min-width:240px">
+          <div class="t-sub">좌석</div>
+          <div><span class="t-badge t-badge--blue" th:text="${travel.seatClass}">ECONOMY</span></div>
+        </div>
+        <div style="min-width:240px">
+          <div class="t-sub">편명(왕복)</div>
+          <div class="t-mono">
+            <span th:text="${travel.outboundFlight}">KE701</span>
+            <span>/</span>
+            <span th:text="${travel.returnFlight}">KE702</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-section">
+      <div class="t-sub">메모</div>
+      <div th:text="${travel.notes}">메모 없음</div>
+    </div>
+
+    <div class="t-row" style="justify-content:flex-end">
+      <a th:href="${'/travel/' + travel.id + '/edit'}" class="t-btn t-btn--primary t-btn--sm">수정</a>
+      <form th:action="${'/travel/' + travel.id + '/delete'}" method="post">
+        <button type="submit" class="t-btn t-btn--danger t-btn--sm">삭제</button>
+      </form>
+    </div>
+  </div>
+</div>
+</body>
+</html>

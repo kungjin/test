@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kj.test.mapper.TravelMapper"> <!-- 인터페이스 FQCN과 일치 -->
+
+  <!-- 전체 목록 -->
+  <select id="findAll" resultType="com.kj.test.domain.Travel">
+    SELECT * FROM travel
+    ORDER BY created_at DESC
+  </select>
+
+  <!-- 단건 조회 -->
+  <select id="findById" parameterType="long" resultType="com.kj.test.domain.Travel">
+    SELECT * FROM travel WHERE id = #{id}
+  </select>
+
+  <!-- 조건 검색 -->
+  <select id="search" resultType="com.kj.test.domain.Travel">
+    SELECT * FROM travel
+    <where>
+      <if test="departure != null and departure != ''">
+        AND departure = #{departure}
+      </if>
+      <if test="arrival != null and arrival != ''">
+        AND arrival = #{arrival}
+      </if>
+      <if test="seatClass != null and seatClass != ''">
+        AND seat_class = #{seatClass}
+      </if>
+      <if test="startDate != null">
+        AND departure_date &gt;= #{startDate}
+      </if>
+      <if test="endDate != null">
+        AND departure_date &lt;= #{endDate}
+      </if>
+    </where>
+    ORDER BY departure_date, id
+  </select>
+
+  <!-- INSERT -->
+  <insert id="insert" parameterType="com.kj.test.domain.Travel"
+          useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO travel
+      (departure, arrival, outbound_flight, return_flight,
+       departure_date, return_date, traveler_count, seat_class, notes)
+    VALUES
+      (#{departure}, #{arrival}, #{outboundFlight}, #{returnFlight},
+       #{departureDate}, #{returnDate}, #{travelerCount}, #{seatClass}, #{notes})
+  </insert>
+
+  <!-- UPDATE -->
+  <update id="update" parameterType="com.kj.test.domain.Travel">
+    UPDATE travel
+    SET
+      departure       = #{departure},
+      arrival         = #{arrival},
+      outbound_flight = #{outboundFlight},
+      return_flight   = #{returnFlight},
+      departure_date  = #{departureDate},
+      return_date     = #{returnDate},
+      traveler_count  = #{travelerCount},
+      seat_class      = #{seatClass},
+      notes           = #{notes}
+    WHERE id = #{id}
+  </update>
+
+  <!-- DELETE -->
+  <delete id="delete" parameterType="long">
+    DELETE FROM travel WHERE id = #{id}
+  </delete>
+
+</mapper>
+
+  
+  
+  
+  
